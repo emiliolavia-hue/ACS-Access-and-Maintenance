@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACS Access & Maintenance × BigChange — Proposal</title>
+    <meta name="description" content="A tailored proposal for ACS Access & Maintenance to eliminate spreadsheet duplication, digitise field operations, and scale without adding admin headcount.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bc-blue: #0072CE;
+            --bc-navy: #0A1F3F;
+            --bc-green: #28E289;
+            --bc-green-dark: #1DB86E;
+            --bc-orange: #FF6B00;
+            --bc-slate: #475569;
+            --bc-light: #F7F8FA;
+            --bc-lighter: #FAFBFC;
+            --bc-border: #E2E8F0;
+            --bc-white: #FFFFFF;
+            --bc-red-soft: #FEF2F2;
+            --bc-green-soft: #F0FDF9;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(10,31,63,0.06);
+            --shadow-md: 0 4px 16px rgba(10,31,63,0.08);
+            --shadow-lg: 0 8px 32px rgba(10,31,63,0.10);
+            --shadow-xl: 0 16px 48px rgba(10,31,63,0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--bc-navy);
+            line-height: 1.65;
+            background: var(--bc-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+        .container--narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Typography ── */
+        h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; color: var(--bc-navy); }
+        h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+        h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.01em; }
+        h3 { font-size: 1.25rem; font-weight: 600; }
+        p { color: var(--bc-slate); }
+        a { color: var(--bc-blue); text-decoration: none; }
+
+        .label {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bc-blue);
+            background: rgba(0,114,206,0.08);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        section { padding: 80px 0; }
+        @media (max-width: 768px) { section { padding: 56px 0; } }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary { background: var(--bc-green); color: var(--bc-navy); }
+        .btn-primary:hover { background: var(--bc-green-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(40,226,137,0.3); }
+        .btn-outline { background: transparent; color: var(--bc-white); border: 1.5px solid rgba(255,255,255,0.35); }
+        .btn-outline:hover { border-color: var(--bc-white); background: rgba(255,255,255,0.08); }
+        .btn-blue { background: var(--bc-blue); color: white; }
+        .btn-blue:hover { background: #005fa8; transform: translateY(-1px); }
+
+        /* ═══════════════════════════════════════
+           HERO
+        ═══════════════════════════════════════ */
+        #hero {
+            background: var(--bc-navy);
+            color: var(--bc-white);
+            padding: 56px 0 72px;
+            position: relative;
+            overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0,114,206,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-logos {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .hero-logos img { height: 42px; }
+        .hero-logos .divider {
+            width: 1px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+        }
+        #hero h1 { color: var(--bc-white); margin-bottom: 16px; max-width: 720px; }
+        #hero .subhead {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.75);
+            max-width: 620px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+
+        .video-wrapper {
+            max-width: 800px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+            background: #000;
+        }
+        .video-wrapper .video-inner {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+
+        /* ═══════════════════════════════════════
+           WE HEARD YOU
+        ═══════════════════════════════════════ */
+        #pain {
+            background: var(--bc-lighter);
+            border-bottom: 1px solid var(--bc-border);
+        }
+        #pain h2 { text-align: center; margin-bottom: 12px; }
+        #pain .section-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-size: 1.05rem;
+        }
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 700px) { .pain-grid { grid-template-columns: 1fr; } }
+
+        .pain-card {
+            background: var(--bc-white);
+            border: 1px solid var(--bc-border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: box-shadow 0.2s;
+        }
+        .pain-card:hover { box-shadow: var(--shadow-md); }
+        .pain-card .pain-quote {
+            font-style: italic;
+            color: var(--bc-navy);
+            font-size: 0.95rem;
+            border-left: 3px solid var(--bc-orange);
+            padding-left: 14px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .pain-card .pain-speaker {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--bc-slate);
+            margin-bottom: 12px;
+        }
+        .pain-card .pain-solution {
+            font-size: 0.9rem;
+            color: var(--bc-slate);
+            padding: 14px;
+            background: var(--bc-green-soft);
+            border-radius: var(--radius);
+            border-left: 3px solid var(--bc-green);
+        }
+        .pain-card .pain-solution strong { color: var(--bc-navy); }
+
+        /* ═══════════════════════════════════════
+           BEFORE / AFTER
+        ═══════════════════════════════════════ */
+        #transform { background: var(--bc-white); }
+        .ba-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 700px) { .ba-grid { grid-template-columns: 1fr; } }
+
+        .ba-col {
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+        .ba-col.before {
+            background: var(--bc-red-soft);
+            border: 1px solid #FECACA;
+        }
+        .ba-col.after {
+            background: var(--bc-green-soft);
+            border: 1px solid #A7F3D0;
+        }
+        .ba-col h3 { margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .ba-col ul { list-style: none; }
+        .ba-col li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            font-size: 0.93rem;
+            color: var(--bc-slate);
+            line-height: 1.55;
+        }
+        .ba-col li::before {
+            position: absolute; left: 0; top: 2px;
+            font-size: 1rem;
+        }
+        .ba-col.before li::before { content: '✕'; color: #DC2626; font-weight: 700; }
+        .ba-col.after li::before { content: '✓'; color: var(--bc-green-dark); font-weight: 700; }
+
+        /* ═══════════════════════════════════════
+           PROOF (CASE STUDIES)
+        ═══════════════════════════════════════ */
+        #proof { background: var(--bc-navy); color: var(--bc-white); }
+        #proof h2 { color: var(--bc-white); text-align: center; margin-bottom: 12px; }
+        #proof .section-intro { text-align: center; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 48px; }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 800px) { .proof-grid { grid-template-columns: 1fr; } }
+
+        .proof-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+        .proof-card .proof-logo {
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 6px;
+            display: block;
+            max-width: 140px;
+            filter: brightness(0) invert(1);
+        }
+        .proof-card .proof-industry {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 16px;
+        }
+        .proof-card .proof-stat {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--bc-green);
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+        .proof-card .proof-desc {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.7);
+            flex-grow: 1;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .proof-card .proof-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--bc-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .proof-card .proof-link:hover { text-decoration: underline; }
+        .proof-card .proof-link svg { width: 14px; height: 14px; }
+
+        /* Text-based logo fallback */
+        .proof-logo-text {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--bc-white);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        /* ═══════════════════════════════════════
+           ROI CALCULATOR
+        ═══════════════════════════════════════ */
+        #roi { background: var(--bc-lighter); border-top: 1px solid var(--bc-border); }
+        .calc-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 32px;
+            background: var(--bc-white);
+            border: 1px solid var(--bc-border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+        }
+        @media (max-width: 800px) { .calc-wrapper { grid-template-columns: 1fr; } }
+
+        .calc-wrapper h3 { font-size: 1.1rem; margin-bottom: 24px; }
+        .calc-input { margin-bottom: 20px; }
+        .calc-input label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+        .calc-input label .val { color: var(--bc-blue); font-weight: 700; }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bc-border);
+            border-radius: 99px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px; height: 18px;
+            background: var(--bc-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,114,206,0.3);
+        }
+        .calc-assumptions {
+            margin-top: 24px;
+            padding: 16px;
+            background: var(--bc-light);
+            border-radius: var(--radius);
+            font-size: 0.82rem;
+            color: var(--bc-slate);
+        }
+        .calc-assumptions p { font-size: 0.82rem; margin-bottom: 4px; }
+
+        .calc-results { text-align: center; display: flex; flex-direction: column; justify-content: center; }
+        .total-number {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800;
+            color: var(--bc-green-dark);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .total-label { font-size: 0.9rem; color: var(--bc-slate); margin-bottom: 28px; }
+
+        .donut-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 16px; }
+        .donut-wrap svg { transform: rotate(-90deg); }
+
+        .donut-legend {
+            list-style: none;
+            display: flex; justify-content: center; gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .donut-legend li { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--bc-slate); }
+        .donut-legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        .breakdown { text-align: left; }
+        .breakdown details {
+            background: var(--bc-light);
+            border-radius: var(--radius);
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+        }
+        .breakdown summary {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+        .breakdown summary .val { color: var(--bc-green-dark); font-weight: 700; }
+        .breakdown details p { padding: 8px 16px 14px; font-size: 0.82rem; color: var(--bc-slate); }
+
+        /* ═══════════════════════════════════════
+           IMPLEMENTATION
+        ═══════════════════════════════════════ */
+        #implementation { background: var(--bc-white); }
+        .impl-phases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        @media (max-width: 700px) { .impl-phases { grid-template-columns: 1fr 1fr; } }
+
+        .phase {
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1.5px solid var(--bc-border);
+            background: var(--bc-white);
+        }
+        .phase:hover, .phase.active { border-color: var(--bc-blue); box-shadow: var(--shadow-md); }
+        .phase .phase-num {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .phase h4 { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+        .phase p { font-size: 0.82rem; color: var(--bc-slate); }
+
+        .phase-detail {
+            background: var(--bc-light);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 48px;
+            border: 1px solid var(--bc-border);
+        }
+        .phase-detail h4 { font-size: 1.1rem; margin-bottom: 6px; }
+        .phase-detail .phase-time { font-size: 0.85rem; color: var(--bc-blue); font-weight: 600; margin-bottom: 10px; }
+
+        .support-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 700px) { .support-row { grid-template-columns: 1fr; } }
+
+        .support-item {
+            text-align: center;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--bc-border);
+            background: var(--bc-white);
+        }
+        .support-item img {
+            width: 100%; height: 120px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 14px;
+        }
+        .support-item h4 { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+        .support-item p { font-size: 0.82rem; color: var(--bc-slate); }
+
+        /* ═══════════════════════════════════════
+           PRICING / NEXT STEPS
+        ═══════════════════════════════════════ */
+        #pricing {
+            background: var(--bc-navy);
+            color: var(--bc-white);
+            padding: 72px 0 88px;
+        }
+        .pricing-card {
+            background: var(--bc-white);
+            color: var(--bc-navy);
+            border-radius: var(--radius-lg);
+            max-width: 820px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        .pricing-header {
+            background: var(--bc-blue);
+            color: white;
+            padding: 28px 36px;
+        }
+        .pricing-header h2 { color: white; font-size: 1.5rem; margin-bottom: 4px; }
+        .pricing-header p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+
+        .pricing-body { padding: 32px 36px; }
+
+        .discount-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--bc-green-soft);
+            border-radius: var(--radius);
+            border-left: 3px solid var(--bc-green);
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--bc-slate);
+        }
+        .discount-note .check { color: var(--bc-green-dark); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+        .qt {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+        .qt th {
+            text-align: left;
+            padding: 10px 12px;
+            background: var(--bc-navy);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .qt td {
+            padding: 12px;
+            border-bottom: 1px solid var(--bc-border);
+            vertical-align: top;
+        }
+        .qt .item-name { font-weight: 600; color: var(--bc-navy); display: block; margin-bottom: 2px; }
+        .qt .item-desc { font-size: 0.8rem; color: var(--bc-slate); }
+        .qt .totals td {
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-top: 2px solid var(--bc-navy);
+            border-bottom: none;
+            background: var(--bc-light);
+        }
+
+        .next-steps-list { margin-bottom: 28px; }
+        .next-step {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bc-border);
+        }
+        .next-step:last-child { border-bottom: none; }
+        .step-num {
+            width: 28px; height: 28px;
+            background: var(--bc-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { font-size: 0.93rem; color: var(--bc-slate); }
+        .step-text strong { color: var(--bc-navy); }
+
+        .pricing-cta { text-align: center; padding-top: 8px; }
+
+        /* ═══════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════ */
+        footer {
+            background: var(--bc-navy);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 32px 0;
+            text-align: center;
+        }
+        footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+        /* ── Mobile pricing table ── */
+        @media (max-width: 600px) {
+            .qt thead { display: none; }
+            .qt, .qt tbody, .qt tr, .qt td { display: block; width: 100%; }
+            .qt tr { padding: 12px 0; border-bottom: 1px solid var(--bc-border); }
+            .qt td { padding: 3px 0; border: none; }
+            .qt td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                color: var(--bc-slate);
+                letter-spacing: 0.05em;
+                margin-bottom: 2px;
+            }
+            .pricing-body { padding: 24px 20px; }
+            .pricing-header { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- ════════════════════ HERO ════════════════════ -->
+        <section id="hero">
+            <div class="container">
+                <div class="hero-logos">
+                    <img src="https://acsaccessltd.co.uk/wp-content/uploads/2019/02/cropped-ACS-ACCESS-MAINTENENCE-NEW-LOGO-BLUE.png" alt="ACS Access & Maintenance" style="filter: brightness(0) invert(1);">
+                    <div class="divider"></div>
+                    <img src="https://i.postimg.cc/ydbgqXFm/Big-Change-White.png" alt="BigChange">
+                </div>
+
+                <h1>You said you want to enter information once and have it travel everywhere. That's exactly what this does.</h1>
+
+                <p class="subhead">A proposal for Keith, Nic, Andrew, Paul and Chris. One platform to connect your hire desk, field operators, and Sage 50 — so you can scale to 20+ trucks without scaling admin.</p>
+
+                <div class="hero-actions">
+                    <a href="#pricing" class="btn btn-primary">View pricing & next steps</a>
+                    <a href="#pain" class="btn btn-outline">See how it maps to your needs</a>
+                </div>
+
+                <div class="video-wrapper">
+                    <div class="video-inner">
+                        <iframe src="https://copilot.clari.com/guest/sharedCall/69e68671aa348a573a1524f5?callId=dcc72cf7-44df-4903-93a0-25150b5d2543" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════ PAIN POINTS ════════════════════ -->
+        <section id="pain">
+            <div class="container">
+                <div class="label">What we heard</div>
+                <h2>Your words, our solutions</h2>
+                <p class="section-intro">Every feature below maps directly to something your team raised on the call. No generic pitch — just the things that matter to ACS.</p>
+
+                <div class="pain-grid">
+                    <!-- Card 1 -->
+                    <div class="pain-card">
+                        <p class="pain-quote">"It's just time consuming for our team because it's duplication — putting the address on there and then on there and then on there."</p>
+                        <p class="pain-speaker">— Nicola, on re-entering data across spreadsheets</p>
+                        <div class="pain-solution">
+                            <strong>Enter it once.</strong> A quote created in BigChange becomes the job, becomes the job sheet, becomes the invoice. It all flows through automatically, from cradle to grave — BigChange to Sage 50.
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="pain-card">
+                        <p class="pain-quote">"Things change that much, it's unbelievable. If they've already checked their schedule and it's changed, it's going to get complicated."</p>
+                        <p class="pain-speaker">— Andrew, on schedule chaos</p>
+                        <div class="pain-solution">
+                            <strong>Plan vehicles first, assign drivers last.</strong> Build next week's schedule by machine. Chop and change all week. Drivers only see their jobs on the day — no confusion, no phone calls to explain changes.
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="pain-card">
+                        <p class="pain-quote">"Can we get the customer to sign on site — just for proof they've arrived at a specific time?"</p>
+                        <p class="pain-speaker">— Andrew, on proving delivery times</p>
+                        <div class="pain-solution">
+                            <strong>Time-stamped everything.</strong> Customer signature on arrival, GPS-stamped photos before and after, digital RAMS sign-off — all locked to the job card automatically. No more WhatsApp photos lost in group chats.
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="pain-card">
+                        <p class="pain-quote">"Can it flag up the actual truck needed? Like a 56-metre? You'd have to make sure you didn't just send the wrong machine."</p>
+                        <p class="pain-speaker">— Andrew, on matching machines to jobs</p>
+                        <div class="pain-solution">
+                            <strong>Vehicle constraints built in.</strong> Tag each job with the vehicle attributes required. The system will alert you before you assign a 38m truck to a 56m job. Operator certifications work the same way — right person, right machine, every time.
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="pain-card">
+                        <p class="pain-quote">"Does the system record when MOTs and services are due? Can we block out a truck that needs a service?"</p>
+                        <p class="pain-speaker">— Keith, on fleet compliance</p>
+                        <div class="pain-solution">
+                            <strong>Automated compliance alerts.</strong> MOT, LOLER, insurance, next service — all tracked per vehicle. Get alerts months ahead. Book a service job against the truck and the system warns anyone trying to schedule work on it.
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="pain-card">
+                        <p class="pain-quote">"I want to be able to put new customers in, contact prospects, do a quote — and have reminders so I can phone them back."</p>
+                        <p class="pain-speaker">— Paul, on CRM needs</p>
+                        <div class="pain-solution">
+                            <strong>Simple, no-bloat CRM.</strong> Log prospects, send quotes, set follow-up reminders. Get alerts when quotes go unanswered for four weeks. Filter prospects by director and send a templated email to all of them. Enough CRM to be useful — not so much it gets in the way.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════ BEFORE / AFTER ════════════════════ -->
+        <section id="transform">
+            <div class="container">
+                <div style="text-align:center; margin-bottom: 48px;">
+                    <div class="label">The shift</div>
+                    <h2>From spreadsheets to a single system</h2>
+                </div>
+                <div class="ba-grid">
+                    <div class="ba-col before">
+                        <h3><span style="font-size:1.3rem;">⚠</span> Today at ACS</h3>
+                        <ul>
+                            <li>Quote in one spreadsheet, rota in another, invoice in a third</li>
+                            <li>Site photos scattered across WhatsApp threads</li>
+                            <li>Paper RAMS and job sheets — no audit trail</li>
+                            <li>Manual re-entry of every job into Sage 50</li>
+                            <li>Planning relies on Chris's postcode knowledge</li>
+                            <li>No system to block wrong-sized trucks being sent to jobs</li>
+                        </ul>
+                    </div>
+                    <div class="ba-col after">
+                        <h3><img src="https://i.postimg.cc/d00Kvcbm/Big-Change-Logo1.png" alt="BigChange" style="height:28px;"> With BigChange</h3>
+                        <ul>
+                            <li>Quote → job → job sheet → invoice in one system</li>
+                            <li>GPS-stamped, time-stamped photos locked to each job</li>
+                            <li>Digital RAMS with mandatory sign-off before work starts</li>
+                            <li>Two-way Sage 50 sync — invoices flow automatically</li>
+                            <li>Map overlay of unscheduled jobs for visual route planning</li>
+                            <li>Vehicle constraints prevent wrong-machine assignments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════ SOCIAL PROOF ════════════════════ -->
+        <section id="proof">
+            <div class="container">
+                <div class="label" style="background: rgba(255,255,255,0.08); color: var(--bc-green);">Proof it works</div>
+                <h2>Companies like yours, already running on BigChange</h2>
+                <p class="section-intro">Access platforms, truck-mounted MEWPs, mixed fleets, Sage integration — these aren't generic case studies. They're your peers.</p>
+
+                <div class="proof-grid">
+                    <div class="proof-card">
+                        <img src="https://jvprice.co.uk/wp-content/uploads/2015/06/price_group_horiz_logo.png" alt="The Price Group" class="proof-logo">
+                        <span class="proof-industry">Access Platforms & High-Level Cleaning</span>
+                        <p class="proof-stat">10% efficiency gain across 60+ vehicles</p>
+                        <p class="proof-desc">Fleet of vans, truck-mounted access platforms, and spider lifts. Replaced separate tracking, auditing, and management systems with BigChange. Operatives receive jobs on tablets, complete H&S workflows on-site, and invoice data flows straight to Sage.</p>
+                        <a href="https://www.bigchange.com/success-stories/bigchange-provides-a-platform-for-growth-at-commercial-window-cleaning-specialist-the-price-group" target="_blank" class="proof-link">Read the full story <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+                    </div>
+
+                    <div class="proof-card">
+                        <img src="https://www.ascgreenway.org/wp-content/uploads/2025/05/Sunbelt_Rentals_Logo_PMS_Horiz_2C_black.png" alt="Sunbelt Rentals" class="proof-logo">
+                        <span class="proof-industry">Equipment Rental & Hire</span>
+                        <p class="proof-stat">30% more deliveries & collections per day</p>
+                        <p class="proof-desc">UK's largest rental company — 1,100 vehicles, 220 depots. Rolled out BigChange to go fully paperless across delivery operations. GPS trackers, tablet-based job sheets, and real-time visibility of equipment availability across the entire fleet.</p>
+                        <a href="https://www.bigchange.com/success-stories/sunbelt-rentals-transforms-business-with-bigchange-mobile-technology" target="_blank" class="proof-link">Read the full story <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+                    </div>
+
+                    <div class="proof-card">
+                        <img src="https://clearground.co.uk/wp-content/themes/clearground-18/images/logo.svg" alt="Clearground FM" class="proof-logo">
+                        <span class="proof-industry">Facilities Maintenance & MEWP Hire</span>
+                        <p class="proof-stat">40% turnover increase, 45% profit uplift</p>
+                        <p class="proof-desc">Wirral-based FM company running MEWPs. Replaced disconnected systems with BigChange. Now runs full quote-to-invoice workflow with automated risk assessments, colour-coded job progress tracking, and live pipeline visibility.</p>
+                        <a href="https://www.bigchange.com/success-stories/clearground-achieves-new-heights-with-bigchange" target="_blank" class="proof-link">Read the full story <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════ ROI CALCULATOR ════════════════════ -->
+        <section id="roi">
+            <div class="container">
+                <div style="text-align:center; margin-bottom: 48px;">
+                    <div class="label">ROI forecast</div>
+                    <h2>What this could save ACS annually</h2>
+                    <p style="max-width:560px; margin: 12px auto 0; font-size:1rem;">Defaults set to your current team: 12 operators, 7 office staff. Adjust the sliders to model growth.</p>
+                </div>
+
+                <div class="calc-wrapper">
+                    <div class="calc-inputs">
+                        <h3>Your numbers</h3>
+                        <div class="calc-input">
+                            <label><span>Field operators</span><span class="val" id="v-eng">12</span></label>
+                            <input type="range" id="r-eng" min="5" max="50" value="12">
+                        </div>
+                        <div class="calc-input">
+                            <label><span>Jobs per day (per operator)</span><span class="val" id="v-jobs">1</span></label>
+                            <input type="range" id="r-jobs" min="1" max="10" value="1">
+                        </div>
+                        <div class="calc-input">
+                            <label><span>Office staff</span><span class="val" id="v-off">7</span></label>
+                            <input type="range" id="r-off" min="1" max="20" value="7">
+                        </div>
+                        <div class="calc-input">
+                            <label><span>Average office salary</span><span class="val" id="v-sal">£25,000</span></label>
+                            <input type="range" id="r-sal" min="20000" max="60000" value="25000" step="500">
+                        </div>
+                        <div class="calc-assumptions">
+                            <strong style="display:block; margin-bottom:6px; color: var(--bc-navy);">Assumptions</strong>
+                            <p>Field productivity gain: 15%</p>
+                            <p>Office admin reduction: 20%</p>
+                            <p>Fuel savings: 12%</p>
+                            <p style="margin-top:6px; font-style:italic;">Based on standard BigChange customer outcomes.</p>
+                        </div>
+                    </div>
+
+                    <div class="calc-results">
+                        <div>
+                            <p style="font-size:0.85rem; color: var(--bc-slate); margin-bottom: 4px;">Estimated annual saving</p>
+                            <p class="total-number" id="total-save">£0</p>
+                            <p class="total-label">Total annual business benefit</p>
+                        </div>
+
+                        <div class="donut-wrap">
+                            <svg width="200" height="200" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="38" fill="transparent" stroke="#E2E8F0" stroke-width="12"></circle>
+                                <circle id="d-eng" cx="50" cy="50" r="38" fill="transparent" stroke="var(--bc-blue)" stroke-width="12" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-linecap="round"></circle>
+                                <circle id="d-off" cx="50" cy="50" r="38" fill="transparent" stroke="var(--bc-green)" stroke-width="12" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-linecap="round"></circle>
+                                <circle id="d-fuel" cx="50" cy="50" r="38" fill="transparent" stroke="var(--bc-orange)" stroke-width="12" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-linecap="round"></circle>
+                            </svg>
+                        </div>
+                        <ul class="donut-legend">
+                            <li><span class="dot" style="background:var(--bc-blue);"></span>Field productivity</li>
+                            <li><span class="dot" style="background:var(--bc-green);"></span>Office productivity</li>
+                            <li><span class="dot" style="background:var(--bc-orange);"></span>Fuel savings</li>
+                        </ul>
+
+                        <div class="breakdown">
+                            <details open>
+                                <summary><span>Field productivity</span><span class="val" id="s-eng">£0</span></summary>
+                                <p id="d-eng-txt"></p>
+                            </details>
+                            <details open>
+                                <summary><span>Office productivity</span><span class="val" id="s-off">£0</span></summary>
+                                <p id="d-off-txt"></p>
+                            </details>
+                            <details open>
+                                <summary><span>Fuel savings</span><span class="val" id="s-fuel">£0</span></summary>
+                                <p id="d-fuel-txt"></p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════ IMPLEMENTATION ════════════════════ -->
+        <section id="implementation">
+            <div class="container">
+                <div style="text-align:center; margin-bottom: 48px;">
+                    <div class="label">Getting started</div>
+                    <h2>How we get you live</h2>
+                    <p style="max-width:560px; margin:12px auto 0; font-size:1rem;">We don't give you the keys and watch you stall. A dedicated implementation manager maps your workflows and helps build the system around how ACS actually operates.</p>
+                </div>
+
+                <div class="impl-phases">
+                    <div class="phase active" data-phase="0">
+                        <p class="phase-num" style="color:var(--bc-blue);">Month 1</p>
+                        <h4>Discovery & Build</h4>
+                        <p>Map your workflows. Configure the system to match.</p>
+                    </div>
+                    <div class="phase" data-phase="1">
+                        <p class="phase-num" style="color:var(--bc-orange);">Month 2</p>
+                        <h4>Pilot & Training</h4>
+                        <p>Super-users go live on selected jobs. Real data, real feedback.</p>
+                    </div>
+                    <div class="phase" data-phase="2">
+                        <p class="phase-num" style="color:#60a5fa;">Month 3</p>
+                        <h4>Full Rollout</h4>
+                        <p>All operators and office staff trained. BigChange becomes primary system.</p>
+                    </div>
+                    <div class="phase" data-phase="3">
+                        <p class="phase-num" style="color:var(--bc-green-dark);">Ongoing</p>
+                        <h4>Support & Optimise</h4>
+                        <p>24/7 UK support. Your Customer Success Manager drives continuous value.</p>
+                    </div>
+                </div>
+
+                <div class="phase-detail" id="phase-detail">
+                    <h4 id="pd-title">Discovery, Planning & System Build</h4>
+                    <p class="phase-time" id="pd-time">Month 1</p>
+                    <p id="pd-desc" style="color:var(--bc-slate); font-size:0.93rem;">Your implementation manager works with the team to map every workflow — from quote creation through to Sage 50 invoicing. Vehicle constraints for your 35m, 45m, and 56m trucks are configured. RAMS templates are digitised. The Sage 50 integration is set up and tested. By the end of month one, the system is built and ready for pilot.</p>
+                </div>
+
+                <div class="support-row">
+                    <div class="support-item">
+                        <img src="https://i.postimg.cc/C5Tx2xqF/Implementation.png" alt="Onboarding Manager">
+                        <h4>Dedicated Onboarding</h4>
+                        <p>A named implementation manager who understands access hire, not a generic support queue.</p>
+                    </div>
+                    <div class="support-item">
+                        <img src="https://iili.io/KGKGBLX.md.jpg" alt="Project Portal">
+                        <h4>Project Portal</h4>
+                        <p>Real-time visibility of your onboarding progress. No guessing where things stand.</p>
+                    </div>
+                    <div class="support-item">
+                        <img src="https://iili.io/KErc8eR.md.png" alt="24/7 Support">
+                        <h4>24/7 UK Support</h4>
+                        <p>250 people in Leeds. When you call, you speak to a person — not a chatbot.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════ PRICING ════════════════════ -->
+        <section id="pricing">
+            <div class="container">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h2>Your Package</h2>
+                        <p>Everything ACS needs to go live — operators, back office, Sage, and implementation.</p>
+                    </div>
+                    <div class="pricing-body">
+
+                        <div class="discount-note">
+                            <span class="check">✓</span>
+                            <span>Your 12 mobile app licences include a <strong>£14.95/licence discount</strong> — you're tracking via the app rather than hard-wired vehicle trackers, so we've priced accordingly.</span>
+                        </div>
+
+                        <table class="qt">
+                            <thead>
+                                <tr>
+                                    <th>Qty</th>
+                                    <th>Description</th>
+                                    <th>Unit Price</th>
+                                    <th>Monthly Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Qty">12</td>
+                                    <td data-label="Description">
+                                        <span class="item-name">JobWatch + Device Tracking</span>
+                                        <span class="item-desc">Mobile app licence with GPS tracking via the app. For operators in the field.</span>
+                                    </td>
+                                    <td data-label="Unit Price">£65.00/mo</td>
+                                    <td data-label="Monthly Total">£780.00</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Qty">7</td>
+                                    <td data-label="Description">
+                                        <span class="item-name">Back-Office Web User</span>
+                                        <span class="item-desc">Full platform access — CRM, scheduling, reporting, invoicing.</span>
+                                    </td>
+                                    <td data-label="Unit Price">£79.95/mo</td>
+                                    <td data-label="Monthly Total">£559.65</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Qty">1</td>
+                                    <td data-label="Description">
+                                        <span class="item-name">Sage 50 Advanced Link</span>
+                                        <span class="item-desc">Two-way sync including setup and ongoing support from BigChange.</span>
+                                    </td>
+                                    <td data-label="Unit Price">£125.00/mo</td>
+                                    <td data-label="Monthly Total">£125.00</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Qty">1</td>
+                                    <td data-label="Description">
+                                        <span class="item-name">Premier Onboarding</span>
+                                        <span class="item-desc">Full managed implementation — workflow mapping, template build, training.</span>
+                                    </td>
+                                    <td data-label="Unit Price">£133.00/mo</td>
+                                    <td data-label="Monthly Total">£133.00</td>
+                                </tr>
+                                <tr class="totals">
+                                    <td colspan="3" style="text-align:right; padding-right:16px;">Monthly total (exc. VAT)</td>
+                                    <td>£1,597.65</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3 style="margin-bottom: 16px;">Next steps</h3>
+                        <div class="next-steps-list">
+                            <div class="next-step">
+                                <span class="step-num">1</span>
+                                <p class="step-text"><strong>Internal review</strong> — Keith, Nic, Andrew, Paul and Chris discuss the demo and assess fit.</p>
+                            </div>
+                            <div class="next-step">
+                                <span class="step-num">2</span>
+                                <p class="step-text"><strong>Commercial follow-up</strong> — Emilio walks through this proposal and handles any questions.</p>
+                            </div>
+                            <div class="next-step">
+                                <span class="step-num">3</span>
+                                <p class="step-text"><strong>Decision & rollout planning</strong> — Keith, Nic and Andrew meet with Emilio on Thursday to discuss next steps.</p>
+                            </div>
+                        </div>
+
+                        <div class="pricing-cta">
+                            <a href="https://landing.bigchange.com/ulb7RQDgZk93xu0ufI" target="_blank" class="btn btn-blue" style="font-size:1rem; padding: 16px 32px;">
+                                View formal quotation document
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>Prepared for ACS Access & Maintenance by Emilio Lavia at BigChange.</p>
+                <p style="margin-top:6px;">&copy; 2026 BigChange. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        /* ── ROI Calculator ── */
+        const $ = id => document.getElementById(id);
+        const rEng = $('r-eng'), rJobs = $('r-jobs'), rOff = $('r-off'), rSal = $('r-sal');
+
+        function calc() {
+            const eng = +rEng.value, jobs = +rJobs.value, off = +rOff.value, sal = +rSal.value;
+            $('v-eng').textContent = eng;
+            $('v-jobs').textContent = jobs;
+            $('v-off').textContent = off;
+            $('v-sal').textContent = '£' + sal.toLocaleString();
+
+            const rate = 35, gain = 0.15, days = 252, fuelPerVan = 4000, fuelPct = 0.12, offPct = 0.20;
+            const sEng = (8 * gain) * rate * days * eng;
+            const sOff = (sal * offPct) * off;
+            const sFuel = (fuelPerVan * fuelPct) * eng;
+            const total = sEng + sOff + sFuel;
+
+            $('total-save').textContent = '£' + Math.round(total).toLocaleString();
+            $('s-eng').textContent = '£' + Math.round(sEng).toLocaleString();
+            $('s-off').textContent = '£' + Math.round(sOff).toLocaleString();
+            $('s-fuel').textContent = '£' + Math.round(sFuel).toLocaleString();
+
+            $('d-eng-txt').textContent = eng + ' operators × 15% productivity gain (~1.2 hrs/day) @ £' + rate + '/hr × ' + days + ' working days.';
+            $('d-off-txt').textContent = off + ' staff × 20% admin reduction @ avg salary £' + sal.toLocaleString() + '.';
+            $('d-fuel-txt').textContent = eng + ' vehicles × 12% fuel reduction (est. £' + fuelPerVan.toLocaleString() + ' annual fuel spend each).';
+
+            const circ = 238.76, t = total || 1;
+            const eD = (sEng / t) * circ, oD = (sOff / t) * circ, fD = (sFuel / t) * circ;
+            $('d-eng').setAttribute('stroke-dasharray', eD + ' ' + circ);
+            $('d-off').setAttribute('stroke-dasharray', oD + ' ' + circ);
+            $('d-off').setAttribute('stroke-dashoffset', -eD);
+            $('d-fuel').setAttribute('stroke-dasharray', fD + ' ' + circ);
+            $('d-fuel').setAttribute('stroke-dashoffset', -(eD + oD));
+        }
+
+        [rEng, rJobs, rOff, rSal].forEach(el => el && el.addEventListener('input', calc));
+        calc();
+
+        /* ── Implementation phases ── */
+        const phases = [
+            { title: 'Discovery, Planning & System Build', time: 'Month 1', desc: 'Your implementation manager works with Keith, Chris and the team to map every workflow — from quote creation through to Sage 50 invoicing. Vehicle constraints for your 35m, 45m, and 56m trucks are configured. RAMS templates are digitised. The Sage 50 integration is set up and tested. By the end of month one, the system is built and ready for pilot.' },
+            { title: 'Pilot Training & Soft Go-Live', time: 'Month 2', desc: 'Super-users — likely Chris and one or two operators — start using BigChange on real jobs. Digital job sheets, photo capture, and RAMS sign-off are tested in the field. Feedback is gathered quickly so the system can be refined before full rollout.' },
+            { title: 'Full Training & Rollout', time: 'Month 3', desc: 'All 12 operators and 7 back-office users are trained. BigChange becomes the primary system. Tablets are deployed (or cradles fitted in vehicles). The Sage 50 link goes live for invoicing. Spreadsheets get retired.' },
+            { title: 'Ongoing Support & Optimisation', time: 'From Month 3 onwards', desc: 'Your Customer Success Manager drives continuous improvement — new report templates, workflow tweaks, adding new vehicles as the fleet grows. 24/7 RoadCrew support in Leeds means someone is always on hand, day or night.' },
+        ];
+
+        document.querySelectorAll('.phase').forEach(el => {
+            el.addEventListener('click', () => {
+                document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+                el.classList.add('active');
+                const i = +el.dataset.phase;
+                $('pd-title').textContent = phases[i].title;
+                $('pd-time').textContent = phases[i].time;
+                $('pd-desc').textContent = phases[i].desc;
+            });
+        });
+    });
+    </script>
+</body>
+</html>
